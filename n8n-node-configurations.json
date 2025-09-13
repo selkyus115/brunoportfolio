@@ -1,0 +1,233 @@
+{
+  "webhook_node": {
+    "name": "Webhook",
+    "type": "n8n-nodes-base.webhook",
+    "position": [180, 300],
+    "parameters": {
+      "httpMethod": "POST",
+      "path": "chat-assistant",
+      "responseMode": "responseNode",
+      "responseData": "allEntries",
+      "options": {
+        "rawBody": false,
+        "allowedOrigins": "*"
+      }
+    },
+    "webhookId": "unique-webhook-id"
+  },
+  
+  "simple_memory_get": {
+    "name": "Simple Memory - Get",
+    "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+    "position": [380, 280],
+    "parameters": {
+      "sessionKey": "={{ $json.user_id || 'default_session' }}",
+      "maxTokenLimit": 2000
+    }
+  },
+  
+  "ai_agent": {
+    "name": "AI Agent",
+    "type": "@n8n/n8n-nodes-langchain.agent",
+    "position": [580, 300],
+    "parameters": {
+      "promptType": "auto",
+      "hasOutputParser": false,
+      "options": {
+        "systemMessage": "Eres un asistente virtual especializado en gestión de citas. Puedes agendar, consultar y cancelar citas para los usuarios. Siempre sé amable y profesional."
+      }
+    }
+  },
+  
+  "google_gemini_chat": {
+    "name": "Google Gemini Chat Model",
+    "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+    "position": [580, 200],
+    "parameters": {
+      "model": "gemini-pro",
+      "temperature": 0.7,
+      "maxTokens": 1000,
+      "topP": 1,
+      "frequencyPenalty": 0,
+      "presencePenalty": 0
+    },
+    "credentials": {
+      "googleGeminiApi": {
+        "id": "your-gemini-api-credential-id",
+        "name": "Google Gemini API"
+      }
+    }
+  },
+  
+  "simple_memory_set": {
+    "name": "Simple Memory - Set",
+    "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+    "position": [780, 280],
+    "parameters": {
+      "sessionKey": "={{ $json.user_id || 'default_session' }}",
+      "maxTokenLimit": 2000
+    }
+  },
+  
+  "agendar_cita_tool": {
+    "name": "Agendar cita",
+    "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+    "position": [580, 400],
+    "parameters": {
+      "name": "agendar_cita",
+      "description": "Agenda una nueva cita para el usuario con fecha, hora y detalles específicos",
+      "workflowId": "your-agendar-workflow-id",
+      "specifyInputSchema": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fecha": {
+            "type": "string",
+            "description": "Fecha de la cita en formato YYYY-MM-DD"
+          },
+          "hora": {
+            "type": "string", 
+            "description": "Hora de la cita en formato HH:MM"
+          },
+          "usuario": {
+            "type": "string",
+            "description": "Nombre del usuario"
+          },
+          "detalles": {
+            "type": "string",
+            "description": "Detalles adicionales de la cita"
+          }
+        },
+        "required": ["fecha", "hora", "usuario"]
+      }
+    }
+  },
+  
+  "obtener_citas_tool": {
+    "name": "obtener citas",
+    "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+    "position": [720, 400],
+    "parameters": {
+      "name": "obtener_citas",
+      "description": "Obtiene las citas existentes del usuario para una fecha específica o todas las citas",
+      "workflowId": "your-obtener-workflow-id",
+      "specifyInputSchema": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "usuario": {
+            "type": "string",
+            "description": "Nombre del usuario"
+          },
+          "fecha": {
+            "type": "string",
+            "description": "Fecha específica para filtrar citas (opcional)"
+          }
+        },
+        "required": ["usuario"]
+      }
+    }
+  },
+  
+  "cancelar_cita_tool": {
+    "name": "cancelar cita",
+    "type": "@n8n/n8n-nodes-langchain.toolWorkflow", 
+    "position": [860, 400],
+    "parameters": {
+      "name": "cancelar_cita",
+      "description": "Cancela una cita existente del usuario",
+      "workflowId": "your-cancelar-workflow-id",
+      "specifyInputSchema": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "usuario": {
+            "type": "string",
+            "description": "Nombre del usuario"
+          },
+          "cita_id": {
+            "type": "string",
+            "description": "ID de la cita a cancelar"
+          },
+          "fecha": {
+            "type": "string",
+            "description": "Fecha de la cita a cancelar"
+          },
+          "hora": {
+            "type": "string",
+            "description": "Hora de la cita a cancelar"
+          }
+        },
+        "required": ["usuario", "cita_id"]
+      }
+    }
+  },
+  
+  "send_response": {
+    "name": "Send Response",
+    "type": "n8n-nodes-base.respondToWebhook",
+    "position": [980, 300],
+    "parameters": {
+      "respondWith": "json",
+      "responseBody": "={{ { \"response\": $json.output, \"status\": \"success\", \"timestamp\": new Date().toISOString() } }}"
+    }
+  },
+  
+  "workflow_settings": {
+    "active": true,
+    "settings": {
+      "executionOrder": "v1",
+      "saveManualExecutions": true,
+      "callerPolicy": "workflowsFromSameOwner",
+      "errorWorkflow": "",
+      "timezone": "America/Mexico_City"
+    }
+  },
+  
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Simple Memory - Get",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory - Get": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Simple Memory - Set",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory - Set": {
+      "main": [
+        [
+          {
+            "node": "Send Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
