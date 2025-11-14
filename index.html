@@ -3,393 +3,405 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bruno - Portfolio Neo-Futurista</title>
+    <title>LibreImpuestos | Servicios digitales y membresías IA</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-jQBU7u4h7Y8wZ6npC1kS8Roj2PhFjYzNLb9Ykt0lF7DH2QdoR7tP4Y6Ko1Z8zBK+Qbn6VkJ2V9YbIxNjYd1xug==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body>
-    <!-- Background Effects -->
-    <div class="bg-effects">
-        <div class="grid-overlay"></div>
-        <div class="floating-particles"></div>
-    </div>
-
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <span class="logo-text">BRUNO</span>
-                <div class="logo-accent"></div>
-            </div>
-            <ul class="nav-menu">
-                <li><a href="#home" class="nav-link">Inicio</a></li>
-                <li><a href="#about" class="nav-link">Sobre Mí</a></li>
-                <li><a href="#projects" class="nav-link">Proyectos</a></li>
-                <li><a href="#cv" class="nav-link">CV</a></li>
-                <li><a href="#contact" class="nav-link">Contacto</a></li>
-            </ul>
-            <div class="nav-controls">
-                <div class="theme-switch">
-                    <input type="checkbox" id="theme-toggle" class="theme-toggle">
-                    <label for="theme-toggle" class="theme-label">
-                        <div class="theme-icon">
-                            <i class="fas fa-sun"></i>
-                        </div>
-                        <div class="theme-icon">
-                            <i class="fas fa-moon"></i>
-                        </div>
-                        <div class="theme-slider"></div>
-                    </label>
+    <div class="noise"></div>
+    <header class="navbar">
+        <div class="container">
+            <a href="#inicio" class="logo">
+                <span class="logo-icon">LI</span>
+                <div>
+                    <p class="logo-title">LibreImpuestos</p>
+                    <p class="logo-subtitle">Plataforma Argentina de IA</p>
                 </div>
-                <div class="hamburger">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
+            </a>
+            <nav class="nav-links" id="nav-links">
+                <a href="#servicios">Servicios</a>
+                <a href="#planes">Planes</a>
+                <a href="#pagos">Pagos</a>
+                <a href="#referidos">Referidos</a>
+                <a href="#auth">Register & Login</a>
+                <a href="#contacto">Contacto</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="btn ghost" id="mode-toggle" aria-label="Cambiar tema">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="btn ghost" id="menu-toggle" aria-label="Abrir menú">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <button class="btn secondary">Iniciar sesión</button>
+                <button class="btn primary">Crear cuenta</button>
             </div>
         </div>
-    </nav>
+    </header>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-container">
-            <div class="hero-content">
+    <main>
+        <section class="hero" id="inicio">
+            <div class="container">
                 <div class="hero-text">
-                    <h1 class="hero-title">
-                        <span class="title-line">Desarrollador</span>
-                        <span class="title-line accent">Full Stack</span>
-                        <span class="title-line">Creativo</span>
-                    </h1>
-                    <p class="hero-subtitle">
-                        Transformando ideas en experiencias digitales innovadoras
-                    </p>
-                    <div class="hero-buttons">
-                        <button class="btn-primary">
-                            <span>Ver Proyectos</span>
-                            <i class="fas fa-arrow-right"></i>
-                        </button>
-                        <button class="btn-secondary">
-                            <span>Descargar CV</span>
-                            <i class="fas fa-download"></i>
-                        </button>
+                    <p class="tag">Argentina · Pagos en pesos · Acceso 24/7</p>
+                    <h1>Servicios digitales para vender IA, membresías y automatizaciones sin fricción.</h1>
+                    <p class="description">En LibreImpuestos comercializamos accesos oficiales como Gemini Advanced, Perplexity Pro y bundles IA llave en mano con facturación local, seguridad fiscal y soporte humano. Todo en una sola plataforma con referidos, onboarding y pasarela propia.</p>
+                    <div class="hero-cta">
+                        <button class="btn primary">Solicitar demo</button>
+                        <button class="btn outline">Ver catálogo completo</button>
                     </div>
+                    <ul class="hero-benefits">
+                        <li><i class="fas fa-shield-check"></i> Garantía legal argentina</li>
+                        <li><i class="fas fa-credit-card"></i> Integración Mercado Pago, Stripe y Cripto</li>
+                        <li><i class="fas fa-users"></i> Sistema de referidos y comunidad privada</li>
+                    </ul>
                 </div>
-                <div class="hero-visual">
-                    <div class="code-window">
-                        <div class="window-header">
-                            <div class="window-controls">
-                                <span class="control red"></span>
-                                <span class="control yellow"></span>
-                                <span class="control green"></span>
+                <div class="hero-card">
+                    <div class="status">
+                        <span class="dot"></span> Operando hoy
+                    </div>
+                    <h3>Panel LibreImpuestos</h3>
+                    <ul>
+                        <li>
+                            <div>
+                                <p class="label">Gemini Pro</p>
+                                <p class="small">USD 20 · Revende en ARS</p>
                             </div>
-                            <span class="window-title">portfolio.js</span>
-                        </div>
-                        <div class="code-content">
-                            <div class="code-line">
-                                <span class="code-keyword">const</span>
-                                <span class="code-variable">developer</span>
-                                <span class="code-operator">=</span>
-                                <span class="code-string">"Bruno"</span>
+                            <span class="pill success">Stock</span>
+                        </li>
+                        <li>
+                            <div>
+                                <p class="label">Perplexity Pro</p>
+                                <p class="small">USD 20 · S/ límite</p>
                             </div>
-                            <div class="code-line">
-                                <span class="code-keyword">const</span>
-                                <span class="code-variable">skills</span>
-                                <span class="code-operator">=</span>
-                                <span class="code-bracket">[</span>
+                            <span class="pill warning">Quedan 12</span>
+                        </li>
+                        <li>
+                            <div>
+                                <p class="label">Bundle Consultor IA</p>
+                                <p class="small">Onboarding + SOP</p>
                             </div>
-                            <div class="code-line indent">
-                                <span class="code-string">"JavaScript"</span>
-                                <span class="code-operator">,</span>
-                            </div>
-                            <div class="code-line indent">
-                                <span class="code-string">"React"</span>
-                                <span class="code-operator">,</span>
-                            </div>
-                            <div class="code-line indent">
-                                <span class="code-string">"Node.js"</span>
-                                <span class="code-operator">,</span>
-                            </div>
-                            <div class="code-line indent">
-                                <span class="code-string">"Python"</span>
-                            </div>
-                            <div class="code-line">
-                                <span class="code-bracket">]</span>
-                            </div>
-                        </div>
+                            <span class="pill">Nuevo</span>
+                        </li>
+                    </ul>
+                    <div class="card-footer">
+                        <p>Atención humana vía WhatsApp, SLA 2hs.</p>
+                        <button class="btn secondary full">Entrar al panel</button>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Sobre Mí</h2>
-                <div class="title-accent"></div>
-            </div>
-            <div class="about-content">
-                <div class="about-text">
-                    <p class="about-description">
-                        Apasionado desarrollador full-stack con una visión creativa para la tecnología. 
-                        Me especializo en crear soluciones digitales que combinan funcionalidad, 
-                        estética y experiencia de usuario excepcional.
-                    </p>
-                    <div class="skills-grid">
-                        <div class="skill-item">
-                            <div class="skill-icon">
-                                <i class="fas fa-code"></i>
-                            </div>
-                            <h3>Frontend</h3>
-                            <p>React, Vue.js, TypeScript</p>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">
-                                <i class="fas fa-server"></i>
-                            </div>
-                            <h3>Backend</h3>
-                            <p>Node.js, Python, APIs</p>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">
-                                <i class="fas fa-database"></i>
-                            </div>
-                            <h3>Base de Datos</h3>
-                            <p>MongoDB, PostgreSQL</p>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">
-                                <i class="fas fa-cloud"></i>
-                            </div>
-                            <h3>DevOps</h3>
-                            <p>AWS, Docker, CI/CD</p>
-                        </div>
+        <section class="section" id="servicios">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <p class="tag">Catálogo validado</p>
+                        <h2>Productos digitales con licencia oficial</h2>
                     </div>
+                    <button class="btn outline">Descargar ficha técnica</button>
                 </div>
-                <div class="about-visual">
-                    <div class="stats-container">
-                        <div class="stat-item">
-                            <div class="stat-number">50+</div>
-                            <div class="stat-label">Proyectos</div>
+                <div class="grid three">
+                    <article class="service-card">
+                        <div class="card-head">
+                            <span class="pill">IA Generativa</span>
+                            <img src="https://res.cloudinary.com/dcpdklyob/image/upload/v1719259282/gemini-icon.png" alt="Gemini"/>
                         </div>
-                        <div class="stat-item">
-                            <div class="stat-number">3+</div>
-                            <div class="stat-label">Años Exp.</div>
+                        <h3>Gemini Advanced Pro</h3>
+                        <p>Activación instantánea, subcuentas para tus clientes y panel de consumo para monitorear prompts largos.</p>
+                        <ul>
+                            <li><i class="fas fa-language"></i> Entrenado para español neutro</li>
+                            <li><i class="fas fa-chart-line"></i> Reporte de uso automático</li>
+                            <li><i class="fas fa-key"></i> API y clave privada incluidas</li>
+                        </ul>
+                        <div class="card-price">
+                            <div>
+                                <p>USD 20</p>
+                                <span>Pagás en ARS al MEP oficial</span>
+                            </div>
+                            <button class="btn primary ghost">Solicitar</button>
                         </div>
-                        <div class="stat-item">
-                            <div class="stat-number">100%</div>
-                            <div class="stat-label">Dedicación</div>
+                    </article>
+                    <article class="service-card">
+                        <div class="card-head">
+                            <span class="pill">IA Investigación</span>
+                            <img src="https://res.cloudinary.com/dcpdklyob/image/upload/v1719259282/perplexity-icon.png" alt="Perplexity"/>
                         </div>
-                    </div>
+                        <h3>Perplexity Enterprise</h3>
+                        <p>Ideal para consultoras y medios que necesitan respuestas verificables con citas y dashboards colaborativos.</p>
+                        <ul>
+                            <li><i class="fas fa-link"></i> URLs citadas en cada búsqueda</li>
+                            <li><i class="fas fa-users"></i> Espacios multiusuario</li>
+                            <li><i class="fas fa-lock"></i> Compliance SOC2</li>
+                        </ul>
+                        <div class="card-price">
+                            <div>
+                                <p>USD 20</p>
+                                <span>Pagos mensuales o trimestrales</span>
+                            </div>
+                            <button class="btn primary ghost">Reservar</button>
+                        </div>
+                    </article>
+                    <article class="service-card">
+                        <div class="card-head">
+                            <span class="pill">Bundle</span>
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h3>Kit Consultor IA</h3>
+                        <p>Incluye Gemini + Perplexity + onboarding en vivo, scripts fiscales y automatizaciones de facturación.</p>
+                        <ul>
+                            <li><i class="fas fa-file-invoice"></i> Plantillas AFIP y monotributo</li>
+                            <li><i class="fas fa-graduation-cap"></i> Capacitación 1 a 1</li>
+                            <li><i class="fas fa-bolt"></i> Zaps listos en Make</li>
+                        </ul>
+                        <div class="card-price">
+                            <div>
+                                <p>ARS 189.999</p>
+                                <span>Financiación en 3 cuotas</span>
+                            </div>
+                            <button class="btn primary ghost">Armar bundle</button>
+                        </div>
+                    </article>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="projects">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Proyectos Destacados</h2>
-                <div class="title-accent"></div>
-            </div>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-image">
-                        <div class="project-overlay">
-                            <div class="project-links">
-                                <a href="#" class="project-link">
-                                    <i class="fas fa-external-link-alt"></i>
-                                </a>
-                                <a href="#" class="project-link">
-                                    <i class="fab fa-github"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">E-commerce Platform</h3>
-                        <p class="project-description">
-                            Plataforma completa de comercio electrónico con React y Node.js
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-tag">React</span>
-                            <span class="tech-tag">Node.js</span>
-                            <span class="tech-tag">MongoDB</span>
-                        </div>
+        <section class="section dark" id="planes">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <p class="tag">Para creadores y agencias</p>
+                        <h2>Planes que escalan con tu facturación</h2>
                     </div>
                 </div>
+                <div class="plans">
+                    <div class="plan">
+                        <p class="plan-name">Starter</p>
+                        <p class="plan-price">Gratis</p>
+                        <ul>
+                            <li>1 servicio activo</li>
+                            <li>Link de pago LibreImpuestos</li>
+                            <li>Soporte email en 24h</li>
+                        </ul>
+                        <button class="btn outline">Probar</button>
+                    </div>
+                    <div class="plan featured">
+                        <p class="plan-name">Pro Mayorista</p>
+                        <p class="plan-price">ARS 24.999/mes</p>
+                        <ul>
+                            <li>Stock garantizado Gemini + Perplexity</li>
+                            <li>API de pagos + Webhooks</li>
+                            <li>Soporte WhatsApp prioritario</li>
+                            <li>Dashboard referidos</li>
+                        </ul>
+                        <button class="btn primary">Escalar ahora</button>
+                    </div>
+                    <div class="plan">
+                        <p class="plan-name">Enterprise</p>
+                        <p class="plan-price">A medida</p>
+                        <ul>
+                            <li>Contratos en USD</li>
+                            <li>Pagos corporativos y split</li>
+                            <li>Oficialización contable</li>
+                        </ul>
+                        <button class="btn outline">Agendar call</button>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-                <div class="project-card">
-                    <div class="project-image">
-                        <div class="project-overlay">
-                            <div class="project-links">
-                                <a href="#" class="project-link">
-                                    <i class="fas fa-external-link-alt"></i>
-                                </a>
-                                <a href="#" class="project-link">
-                                    <i class="fab fa-github"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Task Management App</h3>
-                        <p class="project-description">
-                            Aplicación de gestión de tareas con interfaz moderna y funcionalidades avanzadas
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Vue.js</span>
-                            <span class="tech-tag">Express</span>
-                            <span class="tech-tag">PostgreSQL</span>
-                        </div>
+        <section class="section" id="pagos">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <p class="tag">Pasarela libre de fricción</p>
+                        <h2>Aceptá pagos en pesos, dólares y cripto en minutos</h2>
                     </div>
                 </div>
+                <div class="payment-grid">
+                    <div class="payment-card">
+                        <h3>Métodos compatibles</h3>
+                        <div class="methods">
+                            <span class="badge">Mercado Pago</span>
+                            <span class="badge">MODO</span>
+                            <span class="badge">Stripe</span>
+                            <span class="badge">USDT/USDC</span>
+                        </div>
+                        <p>Autenticamos cada pago y generamos comprobante fiscal listo para AFIP. El dinero se acredita en tu cuenta en menos de 24hs hábiles.</p>
+                        <ul>
+                            <li><i class="fas fa-lock"></i> Tokenización PCI</li>
+                            <li><i class="fas fa-receipt"></i> Factura B o E automática</li>
+                            <li><i class="fas fa-sync"></i> Conciliación bancaria</li>
+                        </ul>
+                    </div>
+                    <div class="payment-card timeline">
+                        <h3>Onboarding express</h3>
+                        <ol>
+                            <li><span>1</span>Validamos tu CUIT y actividad</li>
+                            <li><span>2</span>Configuramos links o checkout</li>
+                            <li><span>3</span>Conectamos bots + notificaciones</li>
+                            <li><span>4</span>Empezás a vender IA en 48hs</li>
+                        </ol>
+                        <button class="btn secondary full">Quiero habilitar pagos</button>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-                <div class="project-card">
-                    <div class="project-image">
-                        <div class="project-overlay">
-                            <div class="project-links">
-                                <a href="#" class="project-link">
-                                    <i class="fas fa-external-link-alt"></i>
-                                </a>
-                                <a href="#" class="project-link">
-                                    <i class="fab fa-github"></i>
-                                </a>
-                            </div>
-                        </div>
+        <section class="section dark" id="referidos">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <p class="tag">Comunidad LibreImpuestos</p>
+                        <h2>Programa de referidos con comisiones reales</h2>
                     </div>
-                    <div class="project-content">
-                        <h3 class="project-title">AI Chatbot</h3>
-                        <p class="project-description">
-                            Chatbot inteligente con procesamiento de lenguaje natural
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Python</span>
-                            <span class="tech-tag">TensorFlow</span>
-                            <span class="tech-tag">FastAPI</span>
+                    <button class="btn outline">Descargar kit referidos</button>
+                </div>
+                <div class="referrals">
+                    <div class="ref-card">
+                        <h3>¿Cómo funciona?</h3>
+                        <ul>
+                            <li>Generá tu enlace único</li>
+                            <li>Compartilo en redes o comunidad</li>
+                            <li>Cobramos y pagamos tu comisión en 72hs</li>
+                        </ul>
+                    </div>
+                    <div class="ref-card stats">
+                        <div>
+                            <p class="stat">18%</p>
+                            <p>Comisión por venta nueva</p>
+                        </div>
+                        <div>
+                            <p class="stat">8%</p>
+                            <p>Recurrente mensual</p>
+                        </div>
+                        <div>
+                            <p class="stat">+120</p>
+                            <p>Aliados activos 2024</p>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- CV Section -->
-    <section id="cv" class="cv">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Experiencia Profesional</h2>
-                <div class="title-accent"></div>
-            </div>
-            <div class="cv-timeline">
-                <div class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-date">2023 - Presente</div>
-                        <h3 class="timeline-title">Desarrollador Full Stack Senior</h3>
-                        <h4 class="timeline-company">Tech Solutions Inc.</h4>
-                        <p class="timeline-description">
-                            Lideré el desarrollo de aplicaciones web escalables y gestioné equipos de desarrollo.
-                        </p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-date">2021 - 2023</div>
-                        <h3 class="timeline-title">Desarrollador Frontend</h3>
-                        <h4 class="timeline-company">Digital Agency</h4>
-                        <p class="timeline-description">
-                            Desarrollé interfaces de usuario modernas y responsivas para diversos clientes.
-                        </p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-date">2020 - 2021</div>
-                        <h3 class="timeline-title">Desarrollador Junior</h3>
-                        <h4 class="timeline-company">StartupXYZ</h4>
-                        <p class="timeline-description">
-                            Comencé mi carrera profesional desarrollando aplicaciones web básicas.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Contacto</h2>
-                <div class="title-accent"></div>
-            </div>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <h3>¿Trabajamos juntos?</h3>
-                    <p>Estoy siempre abierto a nuevas oportunidades y proyectos interesantes.</p>
-                    <div class="contact-methods">
-                        <div class="contact-method">
-                            <i class="fas fa-envelope"></i>
-                            <span>bruno@email.com</span>
-                        </div>
-                        <div class="contact-method">
-                            <i class="fas fa-phone"></i>
-                            <span>+1 (555) 123-4567</span>
-                        </div>
-                        <div class="contact-method">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <span>Ciudad, País</span>
-                        </div>
-                    </div>
-                    <div class="social-links">
-                        <a href="#" class="social-link">
-                            <i class="fab fa-github"></i>
-                        </a>
-                        <a href="#" class="social-link">
-                            <i class="fab fa-linkedin"></i>
-                        </a>
-                        <a href="#" class="social-link">
-                            <i class="fab fa-twitter"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="contact-form">
-                    <form>
-                        <div class="form-group">
-                            <input type="text" placeholder="Nombre" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="email" placeholder="Email" required>
-                        </div>
-                        <div class="form-group">
-                            <textarea placeholder="Mensaje" rows="5" required></textarea>
-                        </div>
-                        <button type="submit" class="btn-primary">
-                            <span>Enviar Mensaje</span>
-                            <i class="fas fa-paper-plane"></i>
-                        </button>
+        <section class="section" id="auth">
+            <div class="container auth">
+                <div>
+                    <p class="tag">Register</p>
+                    <h2>Crea tu cuenta y accedé al panel</h2>
+                    <form class="card" id="register-form">
+                        <label>Nombre completo
+                            <input type="text" name="name" required>
+                        </label>
+                        <label>Email de negocio
+                            <input type="email" name="email" required>
+                        </label>
+                        <label>CUIT o DNI
+                            <input type="text" name="cuit" required>
+                        </label>
+                        <label>Interés principal
+                            <select name="interest">
+                                <option value="gemini">Revender Gemini</option>
+                                <option value="perplexity">Revender Perplexity</option>
+                                <option value="bundle">Bundle consultor</option>
+                            </select>
+                        </label>
+                        <button class="btn primary full" type="submit">Crear cuenta</button>
+                        <p class="form-response" id="register-response"></p>
                     </form>
                 </div>
+                <div>
+                    <p class="tag">Login</p>
+                    <h2>Ingresá con seguridad 2FA</h2>
+                    <form class="card" id="login-form">
+                        <label>Email
+                            <input type="email" name="email" required>
+                        </label>
+                        <label>Contraseña
+                            <input type="password" name="password" required>
+                        </label>
+                        <label class="inline">
+                            <input type="checkbox" name="remember">
+                            Mantener sesión 30 días
+                        </label>
+                        <button class="btn secondary full" type="submit">Iniciar sesión</button>
+                        <p class="form-response" id="login-response"></p>
+                    </form>
+                    <div class="secure">
+                        <i class="fas fa-fingerprint"></i>
+                        <p>Autenticación con email OTP, clave dinámica o passkey compatible.</p>
+                    </div>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Footer -->
+        <section class="section faq">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <p class="tag">Preguntas frecuentes</p>
+                        <h2>Resolvemos lo que más consultan agencias y creadores</h2>
+                    </div>
+                </div>
+                <div class="accordion" id="faq">
+                    <article class="accordion-item">
+                        <button class="accordion-trigger">¿Cómo garantizan que las licencias son oficiales?<span><i class="fas fa-plus"></i></span></button>
+                        <div class="accordion-content">Somos partners de Google Cloud y Perplexity. Emitimos comprobante de compra y contrato de cesión donde se detalla el usuario final autorizado.</div>
+                    </article>
+                    <article class="accordion-item">
+                        <button class="accordion-trigger">¿Puedo cobrar en dólares si mis clientes viven fuera de Argentina?<span><i class="fas fa-plus"></i></span></button>
+                        <div class="accordion-content">Sí. Tenés disponible Stripe y wallets cripto. Liquidamos en la moneda elegida o convertimos a ARS al tipo de cambio que prefieras.</div>
+                    </article>
+                    <article class="accordion-item">
+                        <button class="accordion-trigger">¿Cómo funciona el sistema de referidos?<span><i class="fas fa-plus"></i></span></button>
+                        <div class="accordion-content">Cada aliado recibe un dashboard con estadísticas, enlaces UTMs y facturas proforma para respaldar los pagos de comisiones.</div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section contact" id="contacto">
+            <div class="container">
+                <div class="contact-card">
+                    <h2>Agenda una consultoría 1:1</h2>
+                    <p>Te ayudamos a diseñar tu oferta IA y a integrar nuestra pasarela para que cobres sin fricción.</p>
+                    <div class="contact-channels">
+                        <a href="mailto:hola@libreimpuestos.com" class="channel"><i class="fas fa-envelope"></i> hola@libreimpuestos.com</a>
+                        <a href="https://wa.me/5491100000000" class="channel"><i class="fab fa-whatsapp"></i> WhatsApp inmediato</a>
+                    </div>
+                </div>
+                <div class="metrics">
+                    <div>
+                        <p class="stat">+1.2M USD</p>
+                        <p>Procesados 2023</p>
+                    </div>
+                    <div>
+                        <p class="stat">98%</p>
+                        <p>Clientes recurrentes</p>
+                    </div>
+                    <div>
+                        <p class="stat">4.9/5</p>
+                        <p>Satisfacción soporte</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
     <footer class="footer">
         <div class="container">
-            <div class="footer-content">
-                <p>&copy; 2024 Bruno. Todos los derechos reservados.</p>
-                <p>Diseñado con ❤️ y mucho café</p>
+            <p>© 2024 LibreImpuestos. Fabricado en Argentina para LATAM.</p>
+            <div class="footer-links">
+                <a href="#">Políticas de uso</a>
+                <a href="#">Acuerdos de licencia</a>
+                <a href="#">Soporte 24/7</a>
             </div>
         </div>
     </footer>
 
-    <script src="logic.js"></script>
+    <script src="logic.js" defer></script>
 </body>
 </html>
